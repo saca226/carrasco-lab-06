@@ -1,0 +1,142 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "",
+    "text": "index file, quarto file, docs folder, bfi data file all included\n\n\n\n\n\n\n\n\n\nThe bfi data contain 25 personality items from 2,800 people, five items per Big Five trait. Each item is answered on a 6-point scale from Very inaccurate to Very accurate.\nThe chosen trait is Neuroticism. The ordered outcome is one Neuroticism item, N5, “Panic easily.” The predictor is a person’s Extroversion subscale score, the mean of E1 to E5 with E1 (“Don’t talk a lot”) and E2 (“Find it difficult to approach others”) reverse-keyed.\nI predict that as people have less extroversion, they will be more likely to panic easily.\n\nOutcome: panic easily\nPredictor: Don’t talk a lot\n\n\n\n\nPreparing data with accurate labels and keys\n\nThere are 2771 individuals recorded with a mean of 4.1446409.\nThe predictor is scored as: Extroversion score 2.0 with a moderately accurate N5 response - supports prediction Extroversion score of 5.0 with a very inaccurate N5 score -supports prediction."
+  },
+  {
+    "objectID": "index.html#create-project",
+    "href": "index.html#create-project",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "",
+    "text": "index file, quarto file, docs folder, bfi data file all included"
+  },
+  {
+    "objectID": "index.html#choose-your-variables",
+    "href": "index.html#choose-your-variables",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "",
+    "text": "The bfi data contain 25 personality items from 2,800 people, five items per Big Five trait. Each item is answered on a 6-point scale from Very inaccurate to Very accurate.\nThe chosen trait is Neuroticism. The ordered outcome is one Neuroticism item, N5, “Panic easily.” The predictor is a person’s Extroversion subscale score, the mean of E1 to E5 with E1 (“Don’t talk a lot”) and E2 (“Find it difficult to approach others”) reverse-keyed.\nI predict that as people have less extroversion, they will be more likely to panic easily.\n\nOutcome: panic easily\nPredictor: Don’t talk a lot"
+  },
+  {
+    "objectID": "index.html#prepare-the-analysis-data",
+    "href": "index.html#prepare-the-analysis-data",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "",
+    "text": "Preparing data with accurate labels and keys\n\nThere are 2771 individuals recorded with a mean of 4.1446409.\nThe predictor is scored as: Extroversion score 2.0 with a moderately accurate N5 response - supports prediction Extroversion score of 5.0 with a very inaccurate N5 score -supports prediction."
+  },
+  {
+    "objectID": "index.html#the-ordered-outcome",
+    "href": "index.html#the-ordered-outcome",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "2.1 The ordered outcome",
+    "text": "2.1 The ordered outcome\nCheck that no category is empty or very sparse.\n\n\n# A tibble: 6 × 3\n  N5                        n      p\n  &lt;ord&gt;                 &lt;int&gt;  &lt;dbl&gt;\n1 Very inaccurate         654 0.236 \n2 Moderately inaccurate   660 0.238 \n3 Slightly inaccurate     382 0.138 \n4 Slightly accurate       507 0.183 \n5 Moderately accurate     327 0.118 \n6 Very accurate           241 0.0870\n\n\nEvery category has plenty of responses (the smallest, Very accurate, has 241), so each threshold can be estimated without collapsing categories.\nThis can be displayed graphically:"
+  },
+  {
+    "objectID": "index.html#how-the-predictor-related-to-the-outcome",
+    "href": "index.html#how-the-predictor-related-to-the-outcome",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "2.2 How the predictor related to the outcome",
+    "text": "2.2 How the predictor related to the outcome\nThe jittered plot shows the participants extraversion scores in relation to panicking easily. The outcome shows six different levels of accuracy, categorical, to feeling like they panic easily. Since it’s categorical and not continuous the model should estimate the probability of each individual category, not possible to be in the middle of either."
+  },
+  {
+    "objectID": "index.html#unordered-outcome",
+    "href": "index.html#unordered-outcome",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "2.3 Unordered outcome",
+    "text": "2.3 Unordered outcome\n\n\n\n\n\n\n\n\n\nThe dominant personality trait is an unordered categorical variable because five personality traits are not ranked, where one is not quantified as greater than another like good to bad, they are just different categories. Ordinal would be used for something ranked from good to bad, while simple categories are nominal. So we would use a multinomial model (multiple categories)."
+  },
+  {
+    "objectID": "index.html#cumulative-table",
+    "href": "index.html#cumulative-table",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "3.1 Cumulative table",
+    "text": "3.1 Cumulative table\n\n\n\n\n\n\n\n\nCategory in N5 (j)\nn\nP(Y = j)\nP(Y ≤ j)\nOdds of ≤ j\nLog-odds of ≤ j\n\n\n\n\nVery inaccurate\n654\n0.236\n0.236\n0.31\n−1.17\n\n\nModerately inaccurate\n660\n0.238\n0.474\n0.90\n−0.10\n\n\nSlightly inaccurate\n382\n0.138\n0.612\n1.58\n0.46\n\n\nSlightly accurate\n507\n0.183\n0.795\n3.88\n1.36\n\n\nModerately accurate\n327\n0.118\n0.913\n10.50\n2.35\n\n\nVery accurate\n241\n0.087\n1.000\n—\n—"
+  },
+  {
+    "objectID": "index.html#explanation-of-table",
+    "href": "index.html#explanation-of-table",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "3.2 Explanation of table",
+    "text": "3.2 Explanation of table\nSix response categories give only 5 cumulative probabilities to model because the total probability of the sixth category is 100% since everyone selected a categorical response. The odds are undefined for the last category since there isn’t any category “above” it (not better), turning it to zero since it’s divided by nothing."
+  },
+  {
+    "objectID": "index.html#explanation-of-model",
+    "href": "index.html#explanation-of-model",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "4.1 Explanation of model",
+    "text": "4.1 Explanation of model\nAn ordinal logistic regression model works since the outcome variable (N5 “Panic easily”), has six ordered responses (categories). With meaningful order from inaccurate to accurate. Distance of scale can’t be assumed equal, what someone perceives as very inaccurate might be someone else’s inaccurate. This model estimates the probability of responding at or below each threshold (moderate) and accounts for the order of the categories including the reverse key order."
+  },
+  {
+    "objectID": "index.html#estimate-two-nested-models",
+    "href": "index.html#estimate-two-nested-models",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "4.2 Estimate two nested models",
+    "text": "4.2 Estimate two nested models\n\n\nformula: N5 ~ extraversion_c\ndata:    data\n\n link  threshold nobs logLik   AIC     niter max.grad cond.H \n logit flexible  2771 -4753.39 9518.77 4(0)  2.26e-07 2.2e+01\n\nCoefficients:\n               Estimate Std. Error z value Pr(&gt;|z|)    \nextraversion_c -0.30285    0.03277  -9.243   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nThreshold coefficients:\n                                          Estimate Std. Error z value\nVery inaccurate|Moderately inaccurate     -1.20045    0.04520 -26.560\nModerately inaccurate|Slightly inaccurate -0.10492    0.03837  -2.734\nSlightly inaccurate|Slightly accurate      0.46725    0.03933  11.879\nSlightly accurate|Moderately accurate      1.38356    0.04751  29.121\nModerately accurate|Very accurate          2.39129    0.06788  35.227"
+  },
+  {
+    "objectID": "index.html#interpret-thresholds",
+    "href": "index.html#interpret-thresholds",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "4.3 Interpret thresholds",
+    "text": "4.3 Interpret thresholds\n\n\n    Very inaccurate|Moderately inaccurate \n                               -1.2004475 \nModerately inaccurate|Slightly inaccurate \n                               -0.1049182 \n    Slightly inaccurate|Slightly accurate \n                                0.4672472 \n    Slightly accurate|Moderately accurate \n                                1.3835606 \n        Moderately accurate|Very accurate \n                                2.3912870 \n                           extraversion_c \n                               -0.3028514 \n\n\nThe estimated slope is beta = -0.3028514, so Higher Extraversion decreases the log-odds of being at or below each threshold, which shifts responses toward the lower (“innacurate”) categories.\n\n\n\n\n\n\n\n\nCategory\nThreshold above category\nP(Y ≤ j)\nP(Y = j)\n\n\n\n\nVery inaccurate\n−1.20\n0.23\n0.23\n\n\nModerately inaccurate\n−0.10\n0.47\n0.24\n\n\nSlightly inaccurate\n0.47\n0.61\n0.14\n\n\nSlightly accurate\n1.38\n0.80\n0.18\n\n\nModerately accurate\n2.39\n0.92\n0.12\n\n\nVery accurate\n—\n1.00\n0.08\n\n\n\n\n\n\n\nCentring Extraversion means that the thresholds describe a person with average Extraversion (moderate) rather than someone with a score of zero, not possible with the 1–6 scale. Centring changes the interpretation of the thresholds but does not change the estimated slope.\nA person with average Extraversion is most likely to respond Moderately inaccurate (0.242. Their probability of endorsing the item (Slightly accurate or higher) is 0.385."
+  },
+  {
+    "objectID": "index.html#check-null-model",
+    "href": "index.html#check-null-model",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "4.4 Check null model",
+    "text": "4.4 Check null model\n\n\n    Very inaccurate|Moderately inaccurate \n                               -1.1746479 \nModerately inaccurate|Slightly inaccurate \n                               -0.1033036 \n    Slightly inaccurate|Slightly accurate \n                                0.4559519 \n    Slightly accurate|Moderately accurate \n                                1.3554539 \n        Moderately accurate|Very accurate \n                                2.3511776 \n\n\n[1] -1.1746479 -0.1033036  0.4559519  1.3554539  2.3511776\n\n\nThe null model thresholds are based on the total responses, without Extraversion. When Extraversion is added to the model, the threshold changes since it represents the expected responses of a person with average Extraversion."
+  },
+  {
+    "objectID": "index.html#compare-models",
+    "href": "index.html#compare-models",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "5.1 Compare models",
+    "text": "5.1 Compare models\n\n\nLikelihood ratio tests of cumulative link models:\n \n         formula:            link: threshold:\nnull     N5 ~ 1              logit flexible  \none_pred N5 ~ extraversion_c logit flexible  \n\n         no.par    AIC  logLik LR.stat df Pr(&gt;Chisq)    \nnull          5 9603.3 -4796.6                          \none_pred      6 9518.8 -4753.4  86.481  1  &lt; 2.2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nAdding Extraversion improves the fit a lot.\nAIC table created\n\n\n\n\n\n\n\n\nModel\nParameters\nlogLik\nAIC\nΔAIC\n\n\n\n\nNull\n5\n−4,796.6\n9,603.3\n84.5\n\n\nExtraversion\n6\n−4,753.4\n9,518.8\n0.0\n\n\n\n\n\n\n\nAIC agrees with the likelihood ratio test: the Extraversion model is preferred by a wide margin (ΔAIC = 84.5).\nThe slope, beta = -0.3028514, is on the latent logit scale. A one-point increase in Extraversion moves a person’s latent “Panic easily” as reflected by N1 down by 0.3028514. The middle categories are each about 0.7442394 units wide on that scale, so one point of Extraversion shifts someone by roughly 40.692738% of a category.\nSo the Extraversion model is best suited. Improving the model’s ability to predict response to “Panic easily, χ²(1) = 86.48, p &lt; .001. The extraversion model has lower AIC (9518.8) compared to the null model (9603.3), a difference of 84.48 points. Both results show strong evidence to include Extraversion to improve model fit over the null model."
+  },
+  {
+    "objectID": "index.html#interpret-slope-on-latent-scale",
+    "href": "index.html#interpret-slope-on-latent-scale",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "5.2 Interpret slope on latent scale",
+    "text": "5.2 Interpret slope on latent scale\n\n\n[1] -0.3028514\n\n\nThe estimated slope is β = -0.303, (Extraversion vs latent response scale). A negative slope indicates that as Extraversion increases (more confident), the likelihood of choosing higher responses to “Panic easily” decreases (less likely to panic). A one-point increase in Extraversion shifts the latent response continuum by 0.303 units. The average distance between the middle thresholds is 0.832 units, meaning a one-point change in Extraversion corresponds to approximately 36.4% of an average middle-category distance."
+  },
+  {
+    "objectID": "index.html#test-proportional-odds",
+    "href": "index.html#test-proportional-odds",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "6.1 Test proportional odds",
+    "text": "6.1 Test proportional odds\n\n\nTests of nominal effects\n\nformula: N5 ~ extraversion_c\n               Df  logLik    AIC     LRT Pr(&gt;Chi)\n&lt;none&gt;            -4753.4 9518.8                 \nextraversion_c  4 -4753.0 9525.9 0.86852    0.929\n\n\nThe proportional odds assumption means Extraversion has the same effect across all five cumulative response thresholds. The test was not significant, the data are consistent with a single shared slope, so the proportional-odds model is retained."
+  },
+  {
+    "objectID": "index.html#fit-partial-proportional-odds-model",
+    "href": "index.html#fit-partial-proportional-odds-model",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "6.2 Fit partial proportional odds model",
+    "text": "6.2 Fit partial proportional odds model\nNot needed"
+  },
+  {
+    "objectID": "index.html#inerpret-the-odds-ratio",
+    "href": "index.html#inerpret-the-odds-ratio",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "7.1 Inerpret the odds ratio",
+    "text": "7.1 Inerpret the odds ratio\nThe cumulative odds ratio for Extraversion was 0.739, 95% CI [0.693, 0.788], p &lt; .001. Each one-point increase in Extraversion decreases the odds of responding at or below any given threshold by approximately 26.1%. This indicates that people with higher Extraversion scores are less likely to select the higher accuracy response categories when answering “I panic easily.”"
+  },
+  {
+    "objectID": "index.html#translate-the-odds-ratio-into-probabilities",
+    "href": "index.html#translate-the-odds-ratio-into-probabilities",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "7.2 Translate the odds ratio into probabilities",
+    "text": "7.2 Translate the odds ratio into probabilities\nFigure 7.2\n\n\n\n\n\n\n\n\nExtraversion\nP(Slightly accurate or higher)\nOdds\n\n\n\n\n3\n0.47\n0.89\n\n\n4\n0.40\n0.65\n\n\n5\n0.33\n0.48\n\n\n6\n0.26\n0.36"
+  },
+  {
+    "objectID": "index.html#plot-predicted-category-probabilities",
+    "href": "index.html#plot-predicted-category-probabilities",
+    "title": "Ordinal Logistic Regression with the Big Five",
+    "section": "7.3 Plot predicted category probabilities",
+    "text": "7.3 Plot predicted category probabilities\nconducting the nominal fit test\n\n\n       Very inaccurate|Moderately inaccurate.(Intercept) \n                                              -1.2052583 \n   Moderately inaccurate|Slightly inaccurate.(Intercept) \n                                              -0.1070252 \n       Slightly inaccurate|Slightly accurate.(Intercept) \n                                               0.4646624 \n       Slightly accurate|Moderately accurate.(Intercept) \n                                               1.3805540 \n           Moderately accurate|Very accurate.(Intercept) \n                                               2.3949457 \n    Very inaccurate|Moderately inaccurate.extraversion_c \n                                               0.3221909 \nModerately inaccurate|Slightly inaccurate.extraversion_c \n                                               0.3032256 \n    Slightly inaccurate|Slightly accurate.extraversion_c \n                                               0.2878517 \n    Slightly accurate|Moderately accurate.extraversion_c \n                                               0.2868147 \n        Moderately accurate|Very accurate.extraversion_c \n                                               0.3145058 \n\n\nPlot\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe predicted probabilities show how response patterns change as Extraversion increases. Higher Extraversion shifts the predicted distribution towards the lower accuracy categories (very inaccurate), suggesting that participated with higher Extraversion scores (more confident) are less likely to report that they panic easily. When the Extraversion subscale mean is low we see a greater shift towards predicted probability of a person reporting they more likely to report they panic easily."
+  }
+]
